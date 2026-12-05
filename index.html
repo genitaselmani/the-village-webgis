@@ -2931,7 +2931,12 @@
         var cat = categoryFromBiznisetProps(props);
         var info = (photoInfoMap && photoInfoMap[title]) || null;
         var photoUrl = resolveLocalLogoUrlForBizniset(bizFeature);
-        var desc = (info && info.description) ? info.description : "";
+        // Përshkrimi ruhet në të dyja gjuhët te biznisetPhotos.json; nëse mungon varianti
+        // anglisht, kthehemi te shqipja në vend që të mbetet bosh.
+        var desc = "";
+        if (info) {
+            desc = (lang === "en" && info.description_en) ? info.description_en : (info.description || "");
+        }
         var html = '<div class="biz-map-popup">';
         if (photoUrl) {
             html += '<img class="biz-map-popup-img" data-fallback="1"' +

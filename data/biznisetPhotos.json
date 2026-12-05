@@ -2,444 +2,518 @@
   "Reiffeisen": {
     "photo": "photos/reiffeisen.jpg",
     "description": "Raiffeisen Bank është një nga bankat kryesore në Kosovë, pjesë e grupit austriak Raiffeisen Bank International, që ofron shërbime bankare për individë dhe biznese, si llogari, kredi dhe karta.",
+    "description_en": "Raiffeisen Bank is one of the leading banks in Kosovo, part of the Austrian Raiffeisen Bank International group, offering banking services to individuals and businesses such as accounts, loans and cards.",
     "fallback": false,
     "sourceNote": "facebook.com/RaiffeisenKosova (faqja zyrtare e bankës)"
   },
   "iAs": {
     "photo": "photos/ias.jpg",
     "description": "iAs Watches, Jewelry & Optics është zinxhir dyqanesh në Kosovë që shet orë, syze dhe bizhuteri nga marka të njohura ndërkombëtare, me disa pika shitjeje në vend.",
+    "description_en": "iAs Watches, Jewelry & Optics is a Kosovo retail chain selling watches, eyewear and jewellery from well-known international brands, with several outlets across the country.",
     "fallback": false,
     "sourceNote": "facebook.com/ias.watches (faqja zyrtare)"
   },
   "Forma": {
     "photo": "logos/Forma1.png",
     "description": "Forma është një dyqan aksesoresh dhe kozmetike që ofron produkte për bukuri dhe stil personal, duke synuar klientët që kërkojnë artikuj modernë me çmime të përballueshme.",
+    "description_en": "Forma is an accessories and cosmetics shop offering beauty and personal style products, aimed at customers looking for modern items at affordable prices.",
     "fallback": true,
     "sourceNote": "nuk u gjet foto e besueshme online; përdoret logoja ekzistuese e biznesit"
   },
   "Bliss": {
     "photo": "logos/Bliss.png",
     "description": "Bliss Cosmetics është një nga zinxhirët e njohur të dyqaneve të kozmetikës në Kosovë, që shet produkte kozmetike dhe higjienike të miratuara nga BE-ja.",
+    "description_en": "Bliss Cosmetics is one of the best-known cosmetics retail chains in Kosovo, selling EU-approved cosmetic and hygiene products.",
     "fallback": true,
     "sourceNote": "bliss-ks.com (u gjet vetëm logo e markës online, jo foto dyqani); përdoret logoja ekzistuese"
   },
   "Morganite": {
     "photo": "logos/Morganite.png",
     "description": "Morganite është një dyqan bizhuterish që ofron unaza, vathë, byzylykë dhe qafore, duke u fokusuar te artikujt elegantë prej ari dhe gurësh të çmuar.",
+    "description_en": "Morganite is a jewellery shop offering rings, earrings, bracelets and necklaces, focusing on elegant pieces in gold and precious stones.",
     "fallback": true,
     "sourceNote": "nuk u gjet foto e besueshme online; përdoret logoja ekzistuese e biznesit"
   },
   "EBC": {
     "photo": "photos/ebc.webp",
     "description": "EBC Cosmetics është një nga zinxhirët kryesorë të kozmetikës dhe parfumeve në Kosovë, që sjell marka prestigjioze ndërkombëtare si Dior, Chanel dhe Estée Lauder.",
+    "description_en": "EBC Cosmetics is one of the leading cosmetics and perfume chains in Kosovo, carrying prestigious international brands such as Dior, Chanel and Estée Lauder.",
     "fallback": false,
     "sourceNote": "ebc.shop (faqja zyrtare, seksioni Rreth Nesh)"
   },
   "Luxee": {
     "photo": "logos/Luxee.png",
     "description": "Luxee është një dyqan aksesoresh që ofron artikuj mode si çanta, bizhuteri dhe stoli për t'i shtuar prekje elegante veshjes së përditshme.",
+    "description_en": "Luxee is an accessories shop offering fashion items such as bags, jewellery and ornaments to add an elegant touch to everyday outfits.",
     "fallback": true,
     "sourceNote": "nuk u gjet foto e besueshme online; përdoret logoja ekzistuese e biznesit"
   },
   "Cotto": {
     "photo": "photos/cotto.jpg",
     "description": "COTTO Brasserie & Restaurant është një restorant mesdhetar në The Village, Ferizaj, pjesë e Hotel Rubis, që shërben pjata italiane, greke, turke, franceze dhe spanjolle në një ambient modern.",
+    "description_en": "COTTO Brasserie & Restaurant is a Mediterranean restaurant at The Village in Ferizaj, part of Hotel Rubis, serving Italian, Greek, Turkish, French and Spanish dishes in a modern setting.",
     "fallback": false,
     "sourceNote": "instagram.com/cotto.restaurant (foto profili zyrtare)"
   },
   "KFC": {
     "photo": "photos/kfc.jpg",
     "description": "KFC (Kentucky Fried Chicken) është zinxhir global ushqimi të shpejtë i specializuar në pulë të skuqur, i njohur për recetën origjinale me erëza dhe menunë me produkte pule.",
+    "description_en": "KFC (Kentucky Fried Chicken) is a global fast-food chain specialising in fried chicken, known for its original seasoned recipe and its chicken-based menu.",
     "fallback": false,
     "sourceNote": "Wikimedia Commons - foto e një restoranti modern KFC (CC BY 4.0)"
   },
   "Burger King": {
     "photo": "photos/burger-king.jpg",
     "description": "Burger King është zinxhir global i ushqimit të shpejtë, i njohur për hamburgerin e tij të flakur në zjarr (flame-grilled), me menu që përfshin hamburgerë, patate dhe pije.",
+    "description_en": "Burger King is a global fast-food chain known for its flame-grilled hamburger, with a menu that includes burgers, fries and drinks.",
     "fallback": false,
     "sourceNote": "Wikimedia Commons - foto e një dege Burger King (CC BY-SA 4.0)"
   },
   "Il Gusto": {
     "photo": "photos/il-gusto.jpg",
     "description": "Il Gusto Ristorante është restorant italian në Ferizaj, i specializuar në pica të pjekura në furrë me dru dhe pastë të bërë me dorë, në një ambient të ngrohtë familjar.",
+    "description_en": "Il Gusto Ristorante is an Italian restaurant in Ferizaj specialising in wood-fired pizza and handmade pasta, in a warm family setting.",
     "fallback": false,
     "sourceNote": "instagram.com/ilgustoristorante.ks (foto profili zyrtare)"
   },
   "Big Scoop": {
     "photo": "photos/big-scoop.webp",
     "description": "Big Scoop është një markë e njohur në Kosovë për akullore, torta, krepa dhe vafle, me disa lokacione në Prishtinë, Ferizaj, Gjilan dhe Prizren, përfshirë The Village.",
+    "description_en": "Big Scoop is a well-known Kosovo brand for ice cream, cakes, crêpes and waffles, with locations in Prishtina, Ferizaj, Gjilan and Prizren, including The Village.",
     "fallback": false,
     "sourceNote": "bigscoop.menu (faqja zyrtare e lokacionit The Village, Ferizaj)"
   },
   "4Stinët": {
     "photo": "logos/4Stinet.png",
     "description": "4Stinët është një kafiteri me koncept modern që ofron kafe të shpejtë, ëmbëlsira dhe produkte të freskëta, me disa lokacione në Ferizaj përfshirë The Village.",
+    "description_en": "4Stinët is a modern-concept coffee shop offering quick coffee, pastries and fresh products, with several locations in Ferizaj including The Village.",
     "fallback": true,
     "sourceNote": "u gjet vetëm profil rrjeti social pa foto të lehtë shkarkueshme; përdoret logoja ekzistuese e biznesit"
   },
   "ProperPizza": {
     "photo": "photos/properpizza.jpg",
     "description": "Proper Pizza është restorant pica në Ferizaj i njohur për cilësi të mirë dhe çmime të përballueshme, duke ofruar edhe shërbim me porosi (delivery) dhe hapësirë për ndenjje.",
+    "description_en": "Proper Pizza is a pizza restaurant in Ferizaj known for good quality at affordable prices, offering both delivery and seating.",
     "fallback": false,
     "sourceNote": "dyqani.app (foto e vendndodhjes Proper Pizza Ferizaj Village)"
   },
   "Steak House": {
     "photo": "photos/steak-house.jpg",
     "description": "Steak House & Bar është restorant në Ferizaj i specializuar në mish të pjekur (steak) dhe produkte të tymosura sipas recetave origjinale, duke ofruar edhe mëngjes dhe darka.",
+    "description_en": "Steak House & Bar is a restaurant in Ferizaj specialising in grilled steak and smoked products made to original recipes, also serving breakfast and dinner.",
     "fallback": false,
     "sourceNote": "instagram.com/steakhouserestaurant (foto profili zyrtare)"
   },
   "Carshia": {
     "photo": "photos/carshia.jpg",
     "description": "Çarshia Lounge është një lounge në The Village, Ferizaj, i njohur për nargjile dhe koktej të veçantë, në një ambient të rehatshëm me staf mikpritës.",
+    "description_en": "Çarshia Lounge is a lounge at The Village in Ferizaj, known for its shisha and signature cocktails in a comfortable setting with welcoming staff.",
     "fallback": false,
     "sourceNote": "instagram.com/carshiaks (foto profili zyrtare)"
   },
   "Daily Dose": {
     "photo": "photos/daily-dose.jpg",
     "description": "Daily Dose është një lounge/kafiteri në Ferizaj që ofron kafe, pije dhe një ambient social për t'u çlodhur me miq e familje.",
+    "description_en": "Daily Dose is a lounge and coffee shop in Ferizaj offering coffee, drinks and a social setting to relax with friends and family.",
     "fallback": false,
     "sourceNote": "facebook.com/daisydose.ks (foto profili zyrtare)"
   },
   "Don Taco": {
     "photo": "photos/don-taco.jpg",
     "description": "Don Taco është një restorant fast-food në Ferizaj i specializuar në kuzhinë meksikane dhe street food, si tako me mish, djathë dhe salcë meksikane.",
+    "description_en": "Don Taco is a fast-food restaurant in Ferizaj specialising in Mexican cuisine and street food, such as tacos with meat, cheese and Mexican sauce.",
     "fallback": false,
     "sourceNote": "instagram.com/don__taco (foto profili zyrtare)"
   },
   "Gusto cafe": {
     "photo": "photos/gusto-cafe.jpg",
     "description": "Gusto Café është një kafiteri dhe ëmbëltore me disa lokacione në Kosovë (Prishtinë, Ferizaj, Mitrovicë, Gjilan), e njohur për kafe, ëmbëlsira dhe ambient të rehatshëm.",
+    "description_en": "Gusto Café is a coffee shop and patisserie with several locations in Kosovo (Prishtina, Ferizaj, Mitrovica, Gjilan), known for its coffee, desserts and comfortable setting.",
     "fallback": false,
     "sourceNote": "gusto-ks.com (faqja zyrtare)"
   },
   "Heb's": {
     "photo": "photos/hebs.jpg",
     "description": "Heb's është zinxhir restorantesh fast-food në Kosovë i specializuar në burger dhe pulë, i njohur për shijen dhe cilësinë e produkteve të tij në disa qytete.",
+    "description_en": "Heb's is a Kosovo fast-food restaurant chain specialising in burgers and chicken, known for the taste and quality of its products across several cities.",
     "fallback": false,
     "sourceNote": "delivery.hebskosova.com (faqja zyrtare e porosive)"
   },
   "HIB": {
     "photo": "photos/hib.jpg",
     "description": "HIB është një pikë ushqimi dhe pikë karburanti në Ferizaj që ofron pica, burgerë, sanduiçe dhe kafe, duke shërbyer si zgjedhje e përditshme për klientët e zonës.",
+    "description_en": "HIB is a food outlet and filling station in Ferizaj offering pizza, burgers, sandwiches and coffee, serving as an everyday choice for customers in the area.",
     "fallback": false,
     "sourceNote": "facebook.com (foto profili zyrtare e faqes HIB Ferizaj)"
   },
   "TRDLO": {
     "photo": "photos/trdlo.jpg",
     "description": "TRDLO është një bukëpjekëse dhe kafiteri në The Village, Ferizaj, e specializuar në trdelnik, ëmbëlsirë tradicionale çeko-sllovake e pjekur mbi zjarr dhe e mbushur me përbërës të ndryshëm.",
+    "description_en": "TRDLO is a bakery and coffee shop at The Village in Ferizaj, specialising in trdelník, a traditional Czech-Slovak pastry baked over an open flame and filled with various ingredients.",
     "fallback": false,
     "sourceNote": "facebook.com/Trdloks (foto profili zyrtare)"
   },
   "Kid's Home": {
     "photo": "photos/kids-home.jpg",
     "description": "Kids Home Ferizaj është një hapësirë argëtimi dhe lojërash për fëmijë brenda The Village, e menduar si vend argëtues dhe i sigurt për familjet me fëmijë.",
+    "description_en": "Kids Home Ferizaj is an entertainment and play area for children inside The Village, designed as a fun and safe place for families with children.",
     "fallback": false,
     "sourceNote": "instagram.com/kidshomeferizaj (foto profili zyrtare)"
   },
   "Villagecafe": {
     "photo": "photos/villagecafe.jpg",
     "description": "The Village Café është kafiteria kryesore brenda qendrës The Village Shopping & Fun në Ferizaj, që ofron kafe dhe pije në një ambient bashkëkohor për vizitorët e qendrës.",
+    "description_en": "The Village Café is the main coffee shop inside The Village Shopping & Fun centre in Ferizaj, serving coffee and drinks in a contemporary setting for the centre's visitors.",
     "fallback": false,
     "sourceNote": "dyqani.app (foto e vendndodhjes The Village Cafe, Ferizaj)"
   },
   "Missini": {
     "photo": "photos/missini.jpg",
     "description": "MISSINI Sweets është një kafiteri dhe ëmbëltore në Ferizaj që ofron ëmbëlsira, torta dhe kafe në një ambient të këndshëm për klientë të të gjitha moshave.",
+    "description_en": "MISSINI Sweets is a coffee shop and patisserie in Ferizaj offering desserts, cakes and coffee in a pleasant setting for customers of all ages.",
     "fallback": false,
     "sourceNote": "dyqani.app (foto e vendndodhjes MISSINI Sweets, Ferizaj)"
   },
   "Mon Ami": {
     "photo": "logos/Monami.png",
     "description": "Mon Ami është një lounge bar dhe restorant në The Village, i njohur për atmosferën e ngrohtë, pijet e larmishme dhe menynë e larmishme, i përshtatshëm për të ngrënë dhe për t'u çlodhur.",
+    "description_en": "Mon Ami is a lounge bar and restaurant at The Village, known for its warm atmosphere, wide drinks selection and varied menu, suitable both for dining and for relaxing.",
     "fallback": true,
     "sourceNote": "No independent press photo found; using existing business logo from repo /logos folder."
   },
   "Mondo": {
     "photo": "logos/Mondo.png",
     "description": "Mondo është një lokal gastronomie brenda qendrës The Village, që ofron kafe, pije dhe ushqim në një ambient modern e të përshtatshëm për familje.",
+    "description_en": "Mondo is a food and drink venue inside The Village, offering coffee, drinks and food in a modern setting suitable for families.",
     "fallback": true,
     "sourceNote": "No independent press photo found; using existing business logo from repo /logos folder."
   },
   "Pasta Fasta": {
     "photo": "logos/Pastafasta.png",
     "description": "Pasta Fasta është një zinxhir restorantesh në Kosovë i specializuar në pastë italiane të përgatitur shpejt me salca të ndryshme, e ofruar në kuti praktike për konsum brenda ose me vete.",
+    "description_en": "Pasta Fasta is a Kosovo restaurant chain specialising in Italian pasta prepared quickly with a range of sauces, served in practical boxes for eating in or taking away.",
     "fallback": true,
     "sourceNote": "No usable storefront photo found (only third-party listing sites); using existing business logo from repo /logos folder."
   },
   "Sach Pizza": {
     "photo": "logos/Sachpizza.png",
     "description": "Sach Pizza është një zinxhir picerish i pranishëm në disa qytete të Kosovës dhe në Maqedoninë e Veriut, i njohur për picat dhe produktet e Sachcaffé.",
+    "description_en": "Sach Pizza is a pizzeria chain present in several cities in Kosovo and in North Macedonia, known for its pizzas and Sachcaffé products.",
     "fallback": true,
     "sourceNote": "No usable storefront photo found; using existing business logo from repo /logos folder."
   },
   "Mono": {
     "photo": "logos/Mono.png",
     "description": "Mono Café & Bistro është një kafiteri familjare në The Village, me ambient të këndshëm, hapësirë lojërash për fëmijë dhe meny me pije e ëmbëlsira shtëpiake.",
+    "description_en": "Mono Café & Bistro is a family-friendly coffee shop at The Village, with a pleasant setting, a children's play area and a menu of drinks and homemade desserts.",
     "fallback": true,
     "sourceNote": "No independent press photo found; using existing business logo from repo /logos folder."
   },
   "Barnatore": {
     "photo": "logos/Barnatore.png",
     "description": "Barnatore është një emër i përhapur farmacish në Kosovë, që ofron barna, produkte kozmetike e higjienike, si dhe këshillim farmaceutik për klientët.",
+    "description_en": "Barnatore is a widespread pharmacy name in Kosovo, offering medicines, cosmetic and hygiene products, as well as pharmaceutical advice for customers.",
     "fallback": true,
     "sourceNote": "Only product/manufacturer images found on affiliated pharmacy sites, not a genuine storefront photo; using existing business logo from repo /logos folder."
   },
   "Villageshop": {
     "photo": "logos/Villageshop.png",
     "description": "Villageshop është dyqani i brendshëm i qendrës tregtare The Village, ku ofrohen artikuj të përditshëm, dhurata dhe suvenire nën markën e vetë qendrës.",
+    "description_en": "Villageshop is the in-house shop of The Village shopping centre, offering everyday items, gifts and souvenirs under the centre's own brand.",
     "fallback": true,
     "sourceNote": "No independent photo found; using existing business logo from repo /logos folder."
   },
   "Rubis": {
     "photo": "logos/Rubis.png",
     "description": "Rubis është një hotel butik brenda kompleksit The Village, që ofron dhoma moderne, restorant me kuzhinë ndërkombëtare dhe hapësira për konferenca.",
+    "description_en": "Rubis is a boutique hotel within The Village complex, offering modern rooms, a restaurant with international cuisine and conference facilities.",
     "fallback": true,
     "sourceNote": "Hotel Rubis (RUBIS Boutique Hotel) official site did not expose usable direct image links; using existing business logo from repo /logos folder."
   },
   "Evapify": {
     "photo": "logos/Evapify.png",
     "description": "Evapify është një kompani që ofron produkte vape dhe cigare elektronike të certifikuara sipas standardeve evropiane, me pika shitjeje në qendra tregtare në mbarë Kosovën, përfshirë The Village.",
+    "description_en": "Evapify is a company offering vape products and electronic cigarettes certified to European standards, with outlets in shopping centres across Kosovo, including The Village.",
     "fallback": true,
     "sourceNote": "No usable storefront photo found on evapify.com/evapify-ks.com; using existing business logo from repo /logos folder."
   },
   "Exchange": {
     "photo": "logos/Exchange.png",
     "description": "Exchange është një pikë këmbimi valutor që u mundëson klientëve të këmbejnë monedha të huaja sipas kursit të ditës, shërbim i zakonshëm në qendrat tregtare.",
+    "description_en": "Exchange is a currency exchange point allowing customers to exchange foreign currency at the daily rate, a common service in shopping centres.",
     "fallback": true,
     "sourceNote": "Small independent service point; no dedicated photo found online. Using existing business logo from repo /logos folder."
   },
   "Optika Moda": {
     "photo": "logos/Optikamoda.png",
     "description": "Optika Moda është një zinxhir optikash i pranishëm në shumë qytete të Kosovës, që ofron syze optike e dielli, lente kontakti dhe kontrolle të shikimit me staf të kualifikuar.",
+    "description_en": "Optika Moda is an optician chain present in many cities across Kosovo, offering prescription glasses and sunglasses, contact lenses and eye tests with qualified staff.",
     "fallback": true,
     "sourceNote": "No usable direct storefront photo found; using existing business logo from repo /logos folder."
   },
   "Loris": {
     "photo": "logos/Loris.png",
     "description": "Loris është një markë turke parfumesh dhe kozmetikë, me dyqane koncept në disa vende, që ofron një gamë të gjerë parfumesh e produktesh kozmetike.",
+    "description_en": "Loris is a Turkish perfume and cosmetics brand with concept stores in several countries, offering a wide range of fragrances and cosmetic products.",
     "fallback": true,
     "sourceNote": "No usable direct storefront photo found; using existing business logo from repo /logos folder."
   },
   "Max Optika": {
     "photo": "logos/Maxoptika.png",
     "description": "Max Optika është një zinxhir optikash i pranishëm në Shqipëri, Kosovë dhe Maqedoninë e Veriut, që ofron korniza optike, syze dielli dhe lente kontakti.",
+    "description_en": "Max Optika is an optician chain present in Albania, Kosovo and North Macedonia, offering optical frames, sunglasses and contact lenses.",
     "fallback": true,
     "sourceNote": "Official site only exposed promotional banner/category graphics, not a genuine store photo; using existing business logo from repo /logos folder."
   },
   "Aztech": {
     "photo": "photos/aztech.jpg",
     "description": "Aztech është një nga zinxhirët kryesorë të dyqaneve të elektronikës në Kosovë, që ofron pajisje shtëpiake, telefona, televizorë dhe produkte të tjera nga marka të njohura botërore.",
+    "description_en": "Aztech is one of the leading electronics retail chains in Kosovo, offering home appliances, phones, televisions and other products from well-known international brands.",
     "fallback": false,
     "sourceNote": "telegrafi.com — press photo from a Telegrafi article about an Aztech store opening."
   },
   "D Mobile": {
     "photo": "logos/DMobile.png",
     "description": "D Mobile është një dyqan në Ferizaj i specializuar në shitjen dhe servisimin e telefonave inteligjentë të markave si Samsung dhe iPhone, si dhe aksesorë të tjerë elektronikë.",
+    "description_en": "D Mobile is a shop in Ferizaj specialising in the sale and repair of smartphones from brands such as Samsung and iPhone, as well as other electronic accessories.",
     "fallback": true,
     "sourceNote": "Only social-media pages found, no fetchable photo; using existing business logo from repo /logos folder."
   },
   "A&M": {
     "photo": "logos/AM.png",
     "description": "A&M është një dyqan modë në Ferizaj që ofron veshje të përditshme e elegante për femra dhe meshkuj, së bashku me aksesorë të ndryshëm mode.",
+    "description_en": "A&M is a fashion shop in Ferizaj offering casual and formal clothing for women and men, together with a range of fashion accessories.",
     "fallback": true,
     "sourceNote": "No usable direct storefront photo found; using existing business logo from repo /logos folder."
   },
   "Bonatti": {
     "photo": "logos/Bonatti.png",
     "description": "Bonatti është një markë e njohur për të brendshme, veshje nate dhe rroba banje, e pranishme në disa vende të rajonit të Ballkanit, përfshirë Kosovën.",
+    "description_en": "Bonatti is a well-known brand for underwear, nightwear and swimwear, present in several countries across the Balkan region, including Kosovo.",
     "fallback": true,
     "sourceNote": "No usable direct product/storefront photo found; using existing business logo from repo /logos folder."
   },
   "Driloni": {
     "photo": "photos/driloni.jpg",
     "description": "Driloni Sportswear është një dyqan veshjesh dhe këpucësh sportive në The Village, që ofron marka të njohura ndërkombëtare si Nike, Adidas, Puma dhe Reebok për të gjitha moshat.",
+    "description_en": "Driloni Sportswear is a sportswear and footwear shop at The Village, offering well-known international brands such as Nike, Adidas, Puma and Reebok for all ages.",
     "fallback": false,
     "sourceNote": "driloni-ks.com — official brand photoshoot image from the Driloni Sportswear website."
   },
   "LC Waikiki": {
     "photo": "photos/lc-waikiki.jpg",
     "description": "LC Waikiki është një zinxhir modë turk me çmime të përballueshme, që ofron veshje për fëmijë, gra dhe burra, i pranishëm në shumë qendra tregtare në Kosovë e më gjerë.",
+    "description_en": "LC Waikiki is a Turkish fashion chain with affordable prices, offering clothing for children, women and men, present in many shopping centres in Kosovo and beyond.",
     "fallback": false,
     "sourceNote": "commons.wikimedia.org — photo of an LC Waikiki store in a Kosovo shopping centre (Gjakova), used as representative brand imagery."
   },
   "Planet Kids": {
     "photo": "logos/Planetkids.png",
     "description": "Planet Kids është një dyqan i specializuar në veshje dhe artikuj për fëmijë, që ofron koleksione të larmishme për moshat më të vogla.",
+    "description_en": "Planet Kids is a shop specialising in children's clothing and items, offering varied collections for younger age groups.",
     "fallback": true,
     "sourceNote": "No usable direct photo found online; using existing business logo from repo /logos folder."
   },
   "Shooter": {
     "photo": "logos/Shooter.png",
     "description": "Shooter është një markë modë që ofron veshje casual e urbane, kryesisht për të rinj, e disponueshme edhe në koleksione për fëmijë nën emrin Shooter Kids.",
+    "description_en": "Shooter is a fashion brand offering casual and urban clothing, mainly for young people, also available in children's collections under the name Shooter Kids.",
     "fallback": true,
     "sourceNote": "No usable direct photo found online; using existing business logo from repo /logos folder."
   },
   "Viva Fresh": {
     "photo": "logos/Vivafresh.png",
     "description": "Viva Fresh Store është një nga zinxhirët e njohur të supermarketeve në Kosovë, me pika shitjeje në vend dhe një gamë të gjerë produktesh ushqimore e jo vetëm.",
+    "description_en": "Viva Fresh Store is one of the best-known supermarket chains in Kosovo, with outlets across the country and a wide range of food and non-food products.",
     "fallback": true,
     "sourceNote": "Official site blocked direct image access (403) and no other usable storefront photo found; using existing business logo from repo /logos folder."
   },
   "Interex": {
     "photo": "logos/Interex.png",
     "description": "Interex është një zinxhir supermarketesh në Kosovë, i njohur për çmimet konkurruese dhe risi si arkat vetë-shërbyese dhe çmimet dixhitale, me pika shitjeje në disa qytete të vendit.",
+    "description_en": "Interex is a supermarket chain in Kosovo known for competitive prices and innovations such as self-checkout tills and digital price labels, with outlets in several cities.",
     "fallback": true,
     "sourceNote": "Official site only exposed a team photo, not a storefront; using existing business logo from repo /logos folder."
   },
   "BankomatTEB": {
     "photo": "logos/BankomatTEB.png",
     "description": "Pikë vetëm me bankomat të Bankës TEB, jo degë bankare. Shërben për tërheqje dhe depozitim parash dhe për kontroll të gjendjes së llogarisë, 24 orë në ditë.",
+    "description_en": "An ATM-only point operated by TEB Bank, not a bank branch. It is used for cash withdrawals and deposits and for checking account balances, 24 hours a day.",
     "fallback": true,
     "sourceNote": "TEB Kosovo official site only exposed card/campaign graphics, not real ATM photography; using existing business logo from repo /logos folder."
   },
   "Matrons": {
     "photo": "logos/Matrons.png",
     "description": "Matrons është një dyqan modë që ofron veshje dhe aksesore për femra e meshkuj, me koleksione të përditësuara sipas trendeve aktuale.",
+    "description_en": "Matrons is a fashion shop offering clothing and accessories for women and men, with collections updated in line with current trends.",
     "fallback": true,
     "sourceNote": "logo ekzistuese nga /logos (nuk u gjet foto e dedikuar reale)"
   },
   "Neptun": {
     "photo": "photos/neptun.jpg",
     "description": "Neptun është një zinxhir i njohur i shitjes së pajisjeve elektronike dhe elektroshtëpiake në Kosovë, me dyqane në shumë qytete, duke përfshirë Ferizajn.",
+    "description_en": "Neptun is a well-known chain selling electronics and home appliances in Kosovo, with shops in many cities, including Ferizaj.",
     "fallback": false,
     "sourceNote": "telegrafi.com (artikull rreth hapjes së dyqaneve Neptun në Kosovë)"
   },
   "Garda": {
     "photo": "logos/Garda.png",
     "description": "Garda është një dyqan modë që ofron veshje dhe aksesore për klientë të ndryshëm, pjesë e ofertës së shumëllojshme të qendrës tregtare.",
+    "description_en": "Garda is a fashion shop offering clothing and accessories for a range of customers, part of the shopping centre's varied retail offer.",
     "fallback": true,
     "sourceNote": "logo ekzistuese nga /logos (nuk u gjet foto e dedikuar reale)"
   },
   "Jysk": {
     "photo": "photos/jysk.jpg",
     "description": "Jysk është zinxhir danez ndërkombëtar i shitjes me pakicë i specializuar në mobilje, dyshekë dhe artikuj për shtëpi, i pranishëm në shumë vende të botës.",
+    "description_en": "Jysk is a Danish international retail chain specialising in furniture, mattresses and household items, present in many countries worldwide.",
     "fallback": false,
     "sourceNote": "Wikimedia Commons (foto e një dyqani Jysk)"
   },
   "EMO": {
     "photo": "photos/emo.png",
     "description": "EMO është distributor kryesor në Kosovë i orëve dhe aksesoreve nga marka botërore të njohura, me traditë familjare shumëvjeçare në industrinë e orëve.",
+    "description_en": "EMO is a leading distributor in Kosovo of watches and accessories from well-known international brands, with a long family tradition in the watch industry.",
     "fallback": false,
     "sourceNote": "telegrafi.com (artikull rreth markës EMO në Kosovë)"
   },
   "Punto Lavazza": {
     "photo": "photos/punto-lavazza.jpg",
     "description": "Punto Lavazza është koncept kafeje i lidhur me markën italiane Lavazza, që ofron espresso dhe pije kafeje me cilësi premium në një ambient bar-kafeje.",
+    "description_en": "Punto Lavazza is a coffee concept linked to the Italian brand Lavazza, serving premium-quality espresso and coffee drinks in a café-bar setting.",
     "fallback": false,
     "sourceNote": "Wikimedia Commons (shenjë/dyqan Lavazza)"
   },
   "Comodita": {
     "photo": "photos/comodita.jpg",
     "description": "Comodita Home është zinxhiri kryesor rajonal i artikujve shtëpiakë, i njohur për dyshekë, tekstile, artikuj kuzhine dhe produkte për fëmijë.",
+    "description_en": "Comodita Home is the leading regional chain for household goods, known for mattresses, textiles, kitchenware and children's products.",
     "fallback": false,
     "sourceNote": "comoditahome.com (faqja zyrtare e brendit)"
   },
   "Sport Vision": {
     "photo": "photos/sport-vision.jpg",
     "description": "Sport Vision është lider i shitjes së artikujve sportivë në rajonin e Ballkanit, duke ofruar veshje, këpucë dhe pajisje nga marka të njohura botërore sportive.",
+    "description_en": "Sport Vision is a leading sportswear retailer in the Balkan region, offering clothing, footwear and equipment from well-known international sports brands.",
     "fallback": false,
     "sourceNote": "sportvision.group (faqja zyrtare e kompanisë)"
   },
   "LTB": {
     "photo": "logos/LTB.png",
     "description": "LTB (Little Big) është markë turke e veshjeve denim, e njohur për xhinse dhe koleksione mode të përditshme për femra e meshkuj.",
+    "description_en": "LTB (Little Big) is a Turkish denim clothing brand, known for its jeans and everyday fashion collections for women and men.",
     "fallback": true,
     "sourceNote": "logo ekzistuese nga /logos (nuk u gjet foto e dedikuar reale)"
   },
   "Grafitti": {
     "photo": "logos/Grafitti.png",
     "description": "Grafitti është dyqan modë që ofron veshje dhe aksesore për një klientelë të re dhe të orientuar nga trendet aktuale.",
+    "description_en": "Grafitti is a fashion shop offering clothing and accessories for a young, trend-oriented clientele.",
     "fallback": true,
     "sourceNote": "logo ekzistuese nga /logos (nuk u gjet foto e dedikuar reale)"
   },
   "Jumbo": {
     "photo": "logos/Jumbo.png",
     "description": "Jumbo është zinxhir grek i shitjes me pakicë i specializuar në lodra, artikuj dekorimi për shtëpi, artikuj sezonalë dhe kancelari, i pranishëm në disa vende të rajonit.",
+    "description_en": "Jumbo is a Greek retail chain specialising in toys, home decoration items, seasonal goods and stationery, present in several countries in the region.",
     "fallback": true,
     "sourceNote": "logo ekzistuese nga /logos (qasje e bllokuar te faqja zyrtare e-jumbo.gr)"
   },
   "Intersport": {
     "photo": "photos/intersport.jpg",
     "description": "Intersport është një nga zinxhirët më të mëdhenj botërorë të artikujve sportivë, duke ofruar veshje, këpucë dhe pajisje sportive nga marka të ndryshme.",
+    "description_en": "Intersport is one of the world's largest sporting goods chains, offering sportswear, footwear and equipment from a range of brands.",
     "fallback": false,
     "sourceNote": "Wikimedia Commons (foto e një dyqani Intersport)"
   },
   "Penti": {
     "photo": "photos/penti.jpg",
     "description": "Penti është markë turke e njohur për të brendshme, çorape dhe rroba plazhi, me dyqane në shumë vende të Evropës dhe rajonit.",
+    "description_en": "Penti is a Turkish brand known for underwear, hosiery and beachwear, with shops in many European and regional countries.",
     "fallback": false,
     "sourceNote": "hurriyet.com.tr (artikull për hapjen e një dyqani Penti)"
   },
   "Lobby": {
     "photo": "logos/Lobby.png",
     "description": "Lobby është një lokal/lounge bar që ofron pije dhe një ambient relaksues për klientët brenda qendrës tregtare.",
+    "description_en": "Lobby is a bar and lounge offering drinks and a relaxing setting for customers inside the shopping centre.",
     "fallback": true,
     "sourceNote": "logo ekzistuese nga /logos (nuk u gjet foto e dedikuar reale)"
   },
   "Brasserie": {
     "photo": "logos/Brasserie.png",
     "description": "Brasserie (COTTO Brasserie & Restaurant) është restorant që ofron kuzhinë të larmishme, ndër të tjera pjata italiane, greke, turke dhe franceze, në një ambient elegant.",
+    "description_en": "Brasserie (COTTO Brasserie & Restaurant) is a restaurant offering varied cuisine, including Italian, Greek, Turkish and French dishes, in an elegant setting.",
     "fallback": true,
     "sourceNote": "logo ekzistuese nga /logos (nuk u gjet foto reale e lirë për përdorim)"
   },
   "Top Shop": {
     "photo": "photos/top-shop.jpg",
     "description": "Top Shop është dyqan elektronike dhe pajisjesh shtëpiake në Kosovë, që ofron produkte të vogla elektroshtëpiake dhe artikuj teknologjikë për shtëpinë.",
+    "description_en": "Top Shop is an electronics and home appliance shop in Kosovo, offering small household appliances and technology products for the home.",
     "fallback": false,
     "sourceNote": "topshop-ks.com (faqja zyrtare, foto produkti)"
   },
   "Toyzz Shop": {
     "photo": "photos/toyzz-shop.jpg",
     "description": "Toyzz Shop është një zinxhir i njohur lodrash nga Turqia, që ofron lodra, artikuj edukativë dhe produkte argëtuese për fëmijë të gjitha moshave.",
+    "description_en": "Toyzz Shop is a well-known toy retail chain from Turkey, offering toys, educational items and entertainment products for children of all ages.",
     "fallback": false,
     "sourceNote": "milliyet.com.tr (artikull mediatik rreth Toyzz Shop)"
   },
   "Madam Coco": {
     "photo": "photos/madam-coco.png",
     "description": "Madam Coco (Madame Coco) është markë turke e artikujve shtëpiakë dhe tekstileve për dekorim, e pranishme me qindra dyqane në disa vende.",
+    "description_en": "Madam Coco (Madame Coco) is a Turkish brand of household goods and decorative textiles, present with hundreds of shops in several countries.",
     "fallback": false,
     "sourceNote": "madamecoco.com (faqja zyrtare e brendit)"
   },
   "N'Sport": {
     "photo": "logos/Nsport.png",
     "description": "N'Sport është distributor në Kosovë i markave sportive dhe të modës, përfaqësues zyrtar i markës Puma, me dyqane në disa qytete të vendit.",
+    "description_en": "N'Sport is a distributor in Kosovo of sports and fashion brands and the official representative of Puma, with shops in several cities across the country.",
     "fallback": true,
     "sourceNote": "logo ekzistuese nga /logos (faqja zyrtare nuk ofroi foto të lirë për përdorim)"
   },
   "Candy Village": {
     "photo": "logos/Candyvillage.png",
     "description": "Candy Village është dyqan i ëmbëlsirave dhe sheqerkave, që ofron një larmi karamelesh, çokollatash dhe kripshkash për fëmijë e të rritur.",
+    "description_en": "Candy Village is a confectionery and sweet shop offering a variety of candies, chocolates and treats for children and adults.",
     "fallback": true,
     "sourceNote": "logo ekzistuese nga /logos (nuk u gjet foto e dedikuar reale)"
   },
   "American Burger": {
     "photo": "logos/Americanburger.png",
     "description": "American Burger është restorant fast-food i specializuar në hamburgerë në stil amerikan, me menu që përfshin edhe patate të skuqura dhe pije.",
+    "description_en": "American Burger is a fast-food restaurant specialising in American-style hamburgers, with a menu that also includes fries and drinks.",
     "fallback": true,
     "sourceNote": "logo ekzistuese nga /logos (nuk u gjet foto e dedikuar reale)"
   },
   "Chickano": {
     "photo": "logos/Chickano.png",
     "description": "Chickano është restorant fast-food i specializuar në produkte me pulë, si pjata dhe sanduiçe të shpejta për konsum brenda ose me vete.",
+    "description_en": "Chickano is a fast-food restaurant specialising in chicken products, such as quick dishes and sandwiches to eat in or take away.",
     "fallback": true,
     "sourceNote": "logo ekzistuese nga /logos (nuk u gjet foto e dedikuar reale)"
   },
   "Tap Rrap Doner": {
     "photo": "logos/Taprrapdoner.png",
     "description": "Tap Rrap Doner është restorant fast-food nga Ferizaji, i specializuar në doner dhe tantun, me disa pika shitjeje në qytet përfshirë The Village.",
+    "description_en": "Tap Rrap Doner is a fast-food restaurant from Ferizaj specialising in doner and tantuni, with several outlets in the city including The Village.",
     "fallback": true,
     "sourceNote": "logo ekzistuese nga /logos (faqja zyrtare nuk ofroi foto të lirë për përdorim)"
   },
   "Rino": {
     "photo": "logos/Rino.png",
     "description": "Rino është dyqan modë që ofron veshje dhe aksesore për klientë të ndryshëm brenda qendrës tregtare.",
+    "description_en": "Rino is a fashion shop offering clothing and accessories for a range of customers inside the shopping centre.",
     "fallback": true,
     "sourceNote": "logo ekzistuese nga /logos (nuk u gjet foto e dedikuar reale)"
   },
   "Tualet": {
     "photo": null,
     "description": "Tualet publik i qendrës tregtare.",
+    "description_en": "Public toilet of the shopping centre.",
     "fallback": false,
     "sourceNote": "n/a"
   }
