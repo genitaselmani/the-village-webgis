@@ -2464,11 +2464,10 @@
         "Nga pika informuese": "From the information point",
         "Rruga përditësohet ndërsa ecni.": "The route updates as you walk.",
         "Keni arritur te ": "You have arrived at ",
-        "Jeni larg qendrës tregtare, prandaj rruga niset nga pika informuese.": "You are far from the shopping centre, so the route starts from the information point.",
-        "Vendndodhja nuk është ende e saktë, prandaj rruga niset nga pika informuese.": "Your location is not accurate yet, so the route starts from the information point.",
+        "Po kërkohet vendndodhja juaj…": "Looking for your location…",
         "Ky shfletues nuk e jep vendndodhjen. Navigimi do të niset nga pika informuese.": "This browser cannot provide your location. Navigation will start from the information point.",
         "Leja për vendndodhjen u refuzua. Navigimi do të niset nga pika informuese.": "Location permission was denied. Navigation will start from the information point.",
-        "Vendndodhja nuk u gjet. Navigimi do të niset nga pika informuese.": "Your location could not be found. Navigation will start from the information point.",
+        "Vendndodhja nuk u gjet ende. Rruga do të vizatohet sapo telefoni ta gjejë.": "Your location has not been found yet. The route will be drawn as soon as your phone finds it.",
         "Pika informuese — kliko": "Information point — click",
 
         // Kategoritë e shërbimeve
@@ -7509,6 +7508,7 @@
         clearBiznisetSelectionUI();
         isNavActive = false;
         navLive = null;
+        navNePritje = null;
         var btn = document.getElementById('nav-btn');
         if (btn) {
             btn.classList.remove("map-tool-btn--on");
@@ -7522,18 +7522,17 @@
      * VENDNDODHJA E DREJTPËRDREJTË DHE NAVIGIMI NGA AJO (vetëm telefon)
      *
      * Në telefon pozita merret nga GPS-i i pajisjes me watchPosition dhe vizatohet si pikë blu
-     * me rrethin e saktësisë. Navigimi niset nga kjo pozitë kur ajo është e freskët, mjaftueshëm
-     * e saktë dhe afër kompleksit; përndryshe niset si më parë nga pika informuese, me një shënim
-     * që e shpjegon arsyen. Ndërsa përdoruesi ecën, rruga rillogaritet vetë.
+     * me rrethin e saktësisë. Navigimi niset gjithmonë nga kjo pozitë, kudo që të jetë përdoruesi.
+     * Nëse biznesi zgjidhet para se të vijë pozita e parë, rruga pret dhe vizatohet sapo ajo të
+     * vijë. Pika informuese përdoret vetëm kur pozita nuk mund të merret fare: shfletuesi nuk e
+     * jep ose përdoruesi e refuzoi lejen. Ndërsa përdoruesi ecën, rruga rillogaritet vetë.
      *
      * Në ekranin e madh asgjë nuk ndryshon: butoni fshihet me CSS dhe eshteTelefon() kthen false,
      * prandaj ekrani informues në qendër vazhdon të nisë nga "Ti je këtu".
      * ==================================================================== */
     var GPS_MQ = window.matchMedia("(max-width: 768px)");
     var GPS_QENDRA_KOMPLEKSIT = L.latLng(42.374171, 21.149317);   // qendra e kufirit, nga PostGIS
-    var GPS_LARGESIA_MAKS = 600;     // m nga qendra e kompleksit; përtej saj nisja mbetet pika informuese
-    var GPS_SAKTESIA_MAKS = 75;      // m; pozitë më e pasaktë se kaq nuk përdoret për nisje
-    var GPS_MOSHA_MAKS = 30000;      // ms; pozitë më e vjetër se kaq konsiderohet e vjetruar
+    var GPS_LARGESIA_PAN = 600;      // m; vetëm brenda kësaj largësie harta zhvendoset te pozita e parë
     var RILLOGARIT_LEVIZJA = 8;      // m që duhet të ecë përdoruesi para se rruga të rillogaritet
     var RILLOGARIT_INTERVALI = 4000; // ms ndërmjet dy rillogaritjeve
     var ARRITJA_RREZJA = 12;         // m nga destinacioni ku konsiderohet se ka arritur
@@ -7544,6 +7543,8 @@
     var gpsPozicionuarHerePare = false;
     var gpsNjoftuarMungesa = false;  // njoftimi "nuk u gjet" jepet vetëm një herë për çdo ndezje
     var navLive = null;              // { emri, destinacioni, fundit, koha, neLlogaritje }
+    var navNePritje = null;          // { emri, destinacioni }: biznes i zgjedhur para pozitës së parë
+    var gpsArsyejaPaVend = null;     // pse pozita s'mund të merret (leja / shfletuesi); null = mund të merret
 
     map.createPane("gpsPane");
     map.getPane("gpsPane").style.zIndex = 650;   // mbi simbolet e bizneseve, nën dritaret informuese
@@ -7566,9 +7567,11 @@
     function nisGps() {
         if (gpsAktiv()) return;
         if (!("geolocation" in navigator)) {
-            alert(t("Ky shfletues nuk e jep vendndodhjen. Navigimi do të niset nga pika informuese."));
+            gpsArsyejaPaVend = t("Ky shfletues nuk e jep vendndodhjen. Navigimi do të niset nga pika informuese.");
+            alert(gpsArsyejaPaVend);
             return;
         }
+        gpsArsyejaPaVend = null;
         gpsPozicionuarHerePare = false;
         gpsNjoftuarMungesa = false;
         gpsWatchId = navigator.geolocation.watchPosition(gpsMorePozite, gpsGabim, {
@@ -7587,9 +7590,26 @@
         if (gpsRrethi) { map.removeLayer(gpsRrethi); gpsRrethi = null; }
         navLive = null;   // rruga e vizatuar mbetet, por nuk ndiqet më
         perditesoButoninGps();
+        // Nëse një rrugë po priste pozitën, vizatohet tani nga pika informuese, sepse pozita s'do të vijë.
+        if (navNePritje) {
+            var p = navNePritje;
+            navNePritje = null;
+            nisNavigiminTe(p.emri, p.destinacioni);
+        }
     }
 
-    function toggleGps() { if (gpsAktiv()) ndalGps(); else nisGps(); }
+    function toggleGps() {
+        if (gpsAktiv()) {
+            // Ndalja me dorë e anulon edhe një rrugë që po priste pozitën.
+            if (navNePritje) {
+                navNePritje = null;
+                if (destinationMarker) { map.removeLayer(destinationMarker); destinationMarker = null; }
+            }
+            ndalGps();
+        } else {
+            nisGps();
+        }
+    }
 
     function gpsGabim(err) {
         if (!err) return;
@@ -7597,11 +7617,12 @@
         // zakonisht të përkohshme, sidomos pranë ndërtesave: watchPosition vazhdon vetë dhe pozita
         // e radhës vjen kur sinjali kthehet. Njoftohet vetëm një herë dhe vetëm nëse s'ka ende pozitë.
         if (err.code === 1) {
+            gpsArsyejaPaVend = t("Leja për vendndodhjen u refuzua. Navigimi do të niset nga pika informuese.");
+            alert(gpsArsyejaPaVend);
             ndalGps();
-            alert(t("Leja për vendndodhjen u refuzua. Navigimi do të niset nga pika informuese."));
         } else if (!vendGps && !gpsNjoftuarMungesa) {
             gpsNjoftuarMungesa = true;
-            alert(t("Vendndodhja nuk u gjet. Navigimi do të niset nga pika informuese."));
+            alert(t("Vendndodhja nuk u gjet ende. Rruga do të vizatohet sapo telefoni ta gjejë."));
         }
     }
 
@@ -7636,27 +7657,35 @@
             if (gpsAferKompleksit(ll) && !map.getBounds().contains(ll)) map.panTo(ll);
         }
         perditesoButoninGps();
+        // Një biznes i zgjedhur para pozitës së parë merr rrugën tani.
+        if (navNePritje) {
+            var p = navNePritje;
+            navNePritje = null;
+            nisNavigiminTe(p.emri, p.destinacioni);
+            return;
+        }
         rillogaritRrugenGjateEcjes();
     }
 
     function gpsAferKompleksit(ll) {
-        return ll && ll.distanceTo(GPS_QENDRA_KOMPLEKSIT) <= GPS_LARGESIA_MAKS;
+        return ll && ll.distanceTo(GPS_QENDRA_KOMPLEKSIT) <= GPS_LARGESIA_PAN;
     }
 
-    /** Ku niset navigimi: { pika:[lat,lng], ngaGps:bool, shenim:string|null } */
+    /**
+     * Ku niset navigimi: { pika:[lat,lng], ngaGps:bool, shenim:string|null } ose { prit:true }.
+     * Në telefon: gjithmonë vendndodhja; nëse s'ka ardhur ende, pritet. Pika informuese vetëm
+     * kur vendndodhja s'mund të merret fare. Në ekranin e madh: pika informuese si më parë.
+     */
     function pikaENisjesPerNavigim() {
-        var rezerve = { pika: pikaNisjes, ngaGps: false, shenim: null };
-        if (!eshteTelefon()) return rezerve;
-        if (!vendGps || Date.now() - vendGps.koha > GPS_MOSHA_MAKS) return rezerve;
-        if (!gpsAferKompleksit(vendGps.latlng)) {
-            rezerve.shenim = t("Jeni larg qendrës tregtare, prandaj rruga niset nga pika informuese.");
-            return rezerve;
+        if (!eshteTelefon()) return { pika: pikaNisjes, ngaGps: false, shenim: null };
+        if (gpsAktiv() && vendGps) {
+            return { pika: [vendGps.latlng.lat, vendGps.latlng.lng], ngaGps: true, shenim: null };
         }
-        if (vendGps.saktesia > GPS_SAKTESIA_MAKS) {
-            rezerve.shenim = t("Vendndodhja nuk është ende e saktë, prandaj rruga niset nga pika informuese.");
-            return rezerve;
+        if (!gpsArsyejaPaVend) {
+            if (!gpsAktiv()) nisGps();
+            if (gpsAktiv()) return { prit: true };
         }
-        return { pika: [vendGps.latlng.lat, vendGps.latlng.lng], ngaGps: true, shenim: null };
+        return { pika: pikaNisjes, ngaGps: false, shenim: gpsArsyejaPaVend };
     }
 
     function gjatesiaERruges(koord) {
@@ -7679,13 +7708,33 @@
         return html;
     }
 
+    function vendosShenjuesinEDestinacionit(destinacioni) {
+        if (destinationMarker) map.removeLayer(destinationMarker);
+        destinationMarker = L.marker(destinacioni, {
+            icon: L.icon({
+                iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png",
+                shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
+                iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
+            })
+        }).addTo(map);
+    }
+
     /** Vizaton rrugën deri te biznesi; në telefon me GPS e ndjek përdoruesin gjatë ecjes. */
     function nisNavigiminTe(emri, destinacioni) {
         if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
         if (destinationMarker) { map.removeLayer(destinationMarker); destinationMarker = null; }
         navLive = null;
+        navNePritje = null;
 
         var nisja = pikaENisjesPerNavigim();
+        if (nisja.prit) {
+            // Pozita ende po kërkohet: destinacioni shënohet dhe rruga vizatohet kur të vijë pozita.
+            navNePritje = { emri: emri, destinacioni: destinacioni };
+            vendosShenjuesinEDestinacionit(destinacioni);
+            destinationMarker.bindPopup("<b>" + escapeHtmlText(emri) + "</b><br><small>" +
+                t("Po kërkohet vendndodhja juaj…") + "</small>").openPopup();
+            return;
+        }
         if (!nisja.pika || nisja.pika.length !== 2) return;
 
         calculateRoute(nisja.pika, destinacioni).then(function(koord) {
@@ -7694,13 +7743,7 @@
                 dashArray: "10, 15", lineCap: "round", lineJoin: "round"
             }).addTo(map);
 
-            destinationMarker = L.marker(destinacioni, {
-                icon: L.icon({
-                    iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png",
-                    shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
-                    iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
-                })
-            }).addTo(map);
+            vendosShenjuesinEDestinacionit(destinacioni);
 
             var distanca = gjatesiaERruges(koord);
             destinationMarker.bindPopup(permbajtjaEPopupitTeRruges(emri, distanca, nisja.ngaGps, nisja.shenim)).openPopup();
@@ -7716,7 +7759,6 @@
     function rillogaritRrugenGjateEcjes() {
         if (!navLive || navLive.neLlogaritje || !vendGps || !routeLine) return;
         var ll = vendGps.latlng;
-        if (!gpsAferKompleksit(ll) || vendGps.saktesia > GPS_SAKTESIA_MAKS) return;
 
         var deriDestinacioni = calculateDistance(ll.lat, ll.lng, navLive.destinacioni[0], navLive.destinacioni[1]);
         if (deriDestinacioni <= ARRITJA_RREZJA) {
