@@ -2465,8 +2465,8 @@
         "Rruga përditësohet ndërsa ecni.": "The route updates as you walk.",
         "Keni arritur te ": "You have arrived at ",
         "Po kërkohet vendndodhja juaj…": "Looking for your location…",
-        "Ky shfletues nuk e jep vendndodhjen. Navigimi do të niset nga pika informuese.": "This browser cannot provide your location. Navigation will start from the information point.",
-        "Leja për vendndodhjen u refuzua. Navigimi do të niset nga pika informuese.": "Location permission was denied. Navigation will start from the information point.",
+        "Ky shfletues nuk e jep vendndodhjen, prandaj navigimi në telefon nuk mund të niset.": "This browser cannot provide your location, so navigation cannot start on the phone.",
+        "Leja për vendndodhjen u refuzua. Për navigim, lejoni vendndodhjen te cilësimet e shfletuesit dhe shtypni butonin e vendndodhjes.": "Location permission was denied. To navigate, allow location in the browser settings and press the location button.",
         "Vendndodhja nuk u gjet ende. Rruga do të vizatohet sapo telefoni ta gjejë.": "Your location has not been found yet. The route will be drawn as soon as your phone finds it.",
         "Pika informuese — kliko": "Information point — click",
 
@@ -2988,6 +2988,11 @@
     /** Marker për klik + popup „Ti je këtu!“ mbi pikën e ngarkuar nga Pike_informuse. */
     var pikaInformueseMarker = null;
     var pikaInformueseLayerGroup = null;
+    /* Në telefon pika "Ti je këtu" nuk shfaqet as në hartë, as në legjendë: atje navigimi niset
+       gjithmonë nga vendndodhja e përdoruesit. Koordinatat (pikaNisjes) mbeten për ekranin e madh,
+       për rrugët deri te shërbimet në qytet dhe për "Pamjen e plotë". */
+    var PIKA_INFORMUESE_MQ = window.matchMedia("(max-width: 768px)");
+    function pikaInformueseFshehur() { return PIKA_INFORMUESE_MQ.matches; }
     var roadNetwork = null; // Rrjeti i rrugëve nga data/Rruget.geojson
     var isMeasuring = false; // Gjendja e matjes
     var measureMode = 'distance'; // 'distance' ose 'area'
@@ -5254,6 +5259,7 @@
             } catch (eRem) {}
             pikaInformueseMarker = null;
         }
+        if (pikaInformueseFshehur()) return;   // telefon: shtresa mbetet bosh
         // Pin i dukshëm (i njëjti simbol si në legjendë) — më parë e vetmja pjesë ishte "hit zone"-i i padukshëm,
         // ndërsa vetë ikona vizuale vinte nga shtresa WMS e hequr gjatë migrimit nga GeoServer.
         var pinSvg = '<svg class="pika-informuese-pin-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 32" width="26" height="35" focusable="false" aria-hidden="true">' +
@@ -5282,6 +5288,17 @@
         });
         pikaInformueseLayerGroup.addLayer(pikaInformueseMarker);
     }
+
+    // Kur ekrani kalon nga i madh në telefon ose anasjelltas (p.sh. rrotullimi i tabletit),
+    // pika dhe rreshti i saj në legjendë shfaqen ose fshihen pa rifreskuar faqen.
+    (function() {
+        function onNdryshim() {
+            ensurePikaInformueseMarker();
+            if (typeof rebuildLayersLegend === "function") rebuildLayersLegend();
+        }
+        if (PIKA_INFORMUESE_MQ.addEventListener) PIKA_INFORMUESE_MQ.addEventListener("change", onNdryshim);
+        else if (PIKA_INFORMUESE_MQ.addListener) PIKA_INFORMUESE_MQ.addListener(onNdryshim);
+    })();
 
     // Gjeneron ID të sigurt DOM për një checkbox legjende nga emri i shtresës.
     function layerIdForKey(key) {
@@ -5361,6 +5378,7 @@
     layersDiv.innerHTML = "";
     ORDERED_LAYER_KEYS.forEach(function(key) {
         if (!layers[key]) return;
+        if (key === "Pika Informuese" && pikaInformueseFshehur()) return;
         var lid = layerIdForKey(key);
         if (key === "Bizneset") {
             var wrap = document.createElement("div");
@@ -7524,8 +7542,9 @@
      * Në telefon pozita merret nga GPS-i i pajisjes me watchPosition dhe vizatohet si pikë blu
      * me rrethin e saktësisë. Navigimi niset gjithmonë nga kjo pozitë, kudo që të jetë përdoruesi.
      * Nëse biznesi zgjidhet para se të vijë pozita e parë, rruga pret dhe vizatohet sapo ajo të
-     * vijë. Pika informuese përdoret vetëm kur pozita nuk mund të merret fare: shfletuesi nuk e
-     * jep ose përdoruesi e refuzoi lejen. Ndërsa përdoruesi ecën, rruga rillogaritet vetë.
+     * vijë. Pika informuese në telefon nuk shfaqet dhe nuk përdoret: nëse pozita nuk mund të merret
+     * (shfletuesi nuk e jep ose leja u refuzua), përdoruesit i tregohet si ta lejojë vendndodhjen.
+     * Ndërsa përdoruesi ecën, rruga rillogaritet vetë.
      *
      * Në ekranin e madh asgjë nuk ndryshon: butoni fshihet me CSS dhe eshteTelefon() kthen false,
      * prandaj ekrani informues në qendër vazhdon të nisë nga "Ti je këtu".
@@ -7567,7 +7586,7 @@
     function nisGps() {
         if (gpsAktiv()) return;
         if (!("geolocation" in navigator)) {
-            gpsArsyejaPaVend = t("Ky shfletues nuk e jep vendndodhjen. Navigimi do të niset nga pika informuese.");
+            gpsArsyejaPaVend = t("Ky shfletues nuk e jep vendndodhjen, prandaj navigimi në telefon nuk mund të niset.");
             alert(gpsArsyejaPaVend);
             return;
         }
@@ -7590,11 +7609,11 @@
         if (gpsRrethi) { map.removeLayer(gpsRrethi); gpsRrethi = null; }
         navLive = null;   // rruga e vizatuar mbetet, por nuk ndiqet më
         perditesoButoninGps();
-        // Nëse një rrugë po priste pozitën, vizatohet tani nga pika informuese, sepse pozita s'do të vijë.
+        // Një rrugë që po priste pozitën anulohet, sepse pozita s'do të vijë (pika informuese
+        // në telefon nuk përdoret si nisje).
         if (navNePritje) {
-            var p = navNePritje;
             navNePritje = null;
-            nisNavigiminTe(p.emri, p.destinacioni);
+            if (destinationMarker) { map.removeLayer(destinationMarker); destinationMarker = null; }
         }
     }
 
@@ -7617,7 +7636,7 @@
         // zakonisht të përkohshme, sidomos pranë ndërtesave: watchPosition vazhdon vetë dhe pozita
         // e radhës vjen kur sinjali kthehet. Njoftohet vetëm një herë dhe vetëm nëse s'ka ende pozitë.
         if (err.code === 1) {
-            gpsArsyejaPaVend = t("Leja për vendndodhjen u refuzua. Navigimi do të niset nga pika informuese.");
+            gpsArsyejaPaVend = t("Leja për vendndodhjen u refuzua. Për navigim, lejoni vendndodhjen te cilësimet e shfletuesit dhe shtypni butonin e vendndodhjes.");
             alert(gpsArsyejaPaVend);
             ndalGps();
         } else if (!vendGps && !gpsNjoftuarMungesa) {
@@ -7673,8 +7692,8 @@
 
     /**
      * Ku niset navigimi: { pika:[lat,lng], ngaGps:bool, shenim:string|null } ose { prit:true }.
-     * Në telefon: gjithmonë vendndodhja; nëse s'ka ardhur ende, pritet. Pika informuese vetëm
-     * kur vendndodhja s'mund të merret fare. Në ekranin e madh: pika informuese si më parë.
+     * Në telefon: gjithmonë vendndodhja; nëse s'ka ardhur ende, pritet; nëse s'mund të merret fare,
+     * { pa:true } dhe navigimi nuk niset. Në ekranin e madh: pika informuese si më parë.
      */
     function pikaENisjesPerNavigim() {
         if (!eshteTelefon()) return { pika: pikaNisjes, ngaGps: false, shenim: null };
@@ -7684,8 +7703,9 @@
         if (!gpsArsyejaPaVend) {
             if (!gpsAktiv()) nisGps();
             if (gpsAktiv()) return { prit: true };
+            return { pa: true, shenim: gpsArsyejaPaVend, njoftuar: true };   // nisGps() e njoftoi vetë
         }
-        return { pika: pikaNisjes, ngaGps: false, shenim: gpsArsyejaPaVend };
+        return { pa: true, shenim: gpsArsyejaPaVend };
     }
 
     function gjatesiaERruges(koord) {
@@ -7733,6 +7753,10 @@
             vendosShenjuesinEDestinacionit(destinacioni);
             destinationMarker.bindPopup("<b>" + escapeHtmlText(emri) + "</b><br><small>" +
                 t("Po kërkohet vendndodhja juaj…") + "</small>").openPopup();
+            return;
+        }
+        if (nisja.pa) {
+            if (!nisja.njoftuar) alert(nisja.shenim || t("Ky shfletues nuk e jep vendndodhjen, prandaj navigimi në telefon nuk mund të niset."));
             return;
         }
         if (!nisja.pika || nisja.pika.length !== 2) return;
